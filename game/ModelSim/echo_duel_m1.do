@@ -2,8 +2,8 @@
 # Uses simple stand-ins for the course PS/2 + audio and Kavin's RAM/PLL models,
 # so no Intel libraries are needed. Takes a few seconds (about 3 ms simulated).
 vlib work
-vlog ../echo_duel_m1.v "../../Milestone 1/Saajan/note_decoder.v" "../../Milestone 1/Saajan/tone_gen.v" \
-     "../../Milestone 1/Kavin/game_fsm.v" "../../Milestone 1/Kavin/frame_writer.v" "../../Milestone 1/Kavin/kavin_milestone1.v" \
+vlog ../echo_duel_m1.v ../round_status.v "../../Milestone 2/Kavin/rtl/keyboard_commands.v" "../../Milestone 1/Saajan/note_decoder.v" "../../Milestone 1/Saajan/tone_gen.v" \
+     "../../Milestone 1/Kavin/game_fsm.v" ../frame_writer.v ../kavin_game.v \
      "../../Milestone 1/Kavin/vga_adapter/vga_adapter.v" "../../Milestone 1/Kavin/vga_adapter/vga_address_translator.v" \
      "../../Milestone 1/Kavin/vga_adapter/vga_controller.v" \
      "../../Milestone 1/Kavin/tests/sim/vga_pll.v" "../../Milestone 1/Kavin/tests/sim/altsyncram.v" \

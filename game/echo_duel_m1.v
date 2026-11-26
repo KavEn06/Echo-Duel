@@ -68,16 +68,74 @@ module echo_duel_m1 (
         .CLOCK_50(CLOCK_50), .reset(reset) // clock + reset
     );
 
+    // Phase signals from Kavin's FSM, for the Milestone 2 game modules.
+    wire [2:0] game_state;
+    wire record_enable;
+    wire replay_enable;
+    wire match_enable;
+    wire enter_press;
+
+    // Integration placeholders: replace these constants with Saajan's outputs.
+    // The local testbench overrides these wires to exercise Kavin's section.
+    wire sequence_nonempty = 1'b0;
+    wire replay_done = 1'b0;
+    wire match_done = 1'b0;
+    wire comparison_valid = 1'b0;
+    wire note_correct = 1'b0;
+    wire [15:0] sequence_length = 16'd0;
+
+    // Remember last clock's recording enable to detect a new round.
+    reg was_recording;
+    wire clear_round;
+
+    always @(posedge CLOCK_50) begin
+        if (reset)
+            was_recording <= 1'b0;
+        else
+            was_recording <= record_enable;
+    end
+
+    // High for the first recording cycle; connect to round-data resets later.
+    assign clear_round = record_enable && !was_recording;
+
+    // Round results feed the display; comparison inputs await Saajan's module.
+    wire [15:0] progress;
+    wire [31:0] score;
+
+    round_status status (
+        .clk(CLOCK_50),
+        .reset(reset),
+        .clear_round(clear_round),
+        .match_enable(match_enable),
+        .comparison_valid(comparison_valid),
+        .note_correct(note_correct),
+        .progress(progress),
+        .score(score)
+    );
+
     // Screen: 2 groups of 4 keys (ASDF, HJKL), held key turns green (Kavin)
-    kavin_milestone1 kavin (
+    kavin_game kavin (
         .CLOCK_50(CLOCK_50), .reset(reset), // clock + reset
-        .start(1'b0), .finish_record(1'b0), // game controls, not used in milestone 1
-        .sequence_nonempty(1'b0), .replay_done(1'b0), .match_done(1'b0), // not used in milestone 1
+        .start(enter_press), .finish_record(enter_press),
+        .sequence_nonempty(sequence_nonempty), .replay_done(replay_done), .match_done(match_done),
         .note_id(note_id), .active_player(player), .note_active(note_on), // which key, which player, held
-        .game_state(), .record_enable(), .replay_enable(), .match_enable(), // not used in milestone 1
+        .progress(progress), .score(score),
+        .sequence_length(sequence_length),
+        .game_state(game_state),
+        .record_enable(record_enable),
+        .replay_enable(replay_enable),
+        .match_enable(match_enable),
         .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B), // monitor colour
         .VGA_CLK(VGA_CLK), .VGA_HS(VGA_HS), .VGA_VS(VGA_VS), // monitor timing
         .VGA_BLANK_N(VGA_BLANK_N), .VGA_SYNC_N(VGA_SYNC_N) // monitor timing
+    );
+
+    keyboard_commands commands (
+    .clk(CLOCK_50),
+    .reset(reset),
+    .ps2_byte(ps2_byte),
+    .ps2_byte_en(ps2_byte_en),
+    .enter_press(enter_press)
     );
 
     // LEDs used to test without a monitor

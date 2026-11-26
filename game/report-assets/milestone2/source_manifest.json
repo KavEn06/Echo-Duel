@@ -1,0 +1,16 @@
+{
+  "record_date": "2026-11-26",
+  "timezone": "America/Toronto",
+  "note": "Hashes identify the source and waveform files for this work-log evidence snapshot; original Milestone 1 FSM is reused unchanged.",
+  "sha256": {
+    "game/echo_duel_m1.v": "3ca7e3e327dd2dbf7d3312ab7cab8de1a0885e95309fe47cda730cb7f13b6375",
+    "game/kavin_game.v": "e4c0f62ec2ef5a6cece9c6425e725c55f77db5ceae7aa3eb8591789cf311c9ff",
+    "game/frame_writer.v": "36a283d830e8cacd04fe067485222998d6f0f69b7cdf9f6b17e6b61b86f79c2c",
+    "game/round_status.v": "9c13ebd7b11a9202142cee0d960a7f9a7349cf38b248136be89d252cb6dd61dd",
+    "Milestone 2/Kavin/rtl/keyboard_commands.v": "07b0893839cf2b64c008e526a388f32f662e22c1e57f6e21386eeba8a3f9eee1",
+    "Milestone 1/Kavin/game_fsm.v": "4ccd903b5d123c99cfc140606e5c366c41a4b79b3c722aae9d7837caa05f90de",
+    "game/tests/tb_kavin_m2.v": "560b7960915107acb5854c93fff176b0b3496f6a20a4ef19500bebc8b9b8ec50",
+    "game/tests/render_kavin_m2.py": "8cc1bd4237e3172801c5490b200e05ee48473292db9f743544caf98d59a6bcb0",
+    "game/.build/kavin_m2.vcd": "5dc7cdc10b44e4ebdb1265f4a4bd5e63f1ab4d47f4d360c64b94b9b4d383bc65"
+  }
+}

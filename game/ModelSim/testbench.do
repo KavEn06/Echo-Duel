@@ -14,10 +14,10 @@ transcript on
 if {![file exists work]} {vlib work}
 vmap work [file join $script_dir work]
 # Real course controllers and Intel simulation libraries; no course_stubs.v.
-vlog -work work [file join $game_dir echo_duel_m1.v] \
+vlog -work work [file join $game_dir echo_duel_m1.v] [file join $game_dir round_status.v] [file join $repo_dir {Milestone 2} Kavin rtl keyboard_commands.v] \
     [file join $saajan_dir note_decoder.v] [file join $saajan_dir tone_gen.v] \
-    [file join $kavin_dir game_fsm.v] [file join $kavin_dir frame_writer.v] \
-    [file join $kavin_dir kavin_milestone1.v] \
+    [file join $kavin_dir game_fsm.v] [file join $game_dir frame_writer.v] \
+    [file join $game_dir kavin_game.v] \
     {*}[glob [file join $kavin_dir vga_adapter *.v]] \
     {*}[glob [file join $game_dir course_ps2 *.v]] \
     {*}[glob [file join $game_dir course_audio *.v]] \

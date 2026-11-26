@@ -6,11 +6,13 @@ set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name SDC_FILE echo_duel_m1.sdc
 set_global_assignment -name MIF_FILE MIF/black_160_9.mif
 set_global_assignment -name VERILOG_FILE echo_duel_m1.v
+set_global_assignment -name VERILOG_FILE round_status.v
+set_global_assignment -name VERILOG_FILE "../Milestone 2/Kavin/rtl/keyboard_commands.v"
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Saajan/note_decoder.v"
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Saajan/tone_gen.v"
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/game_fsm.v"
-set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/frame_writer.v"
-set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/kavin_milestone1.v"
+set_global_assignment -name VERILOG_FILE frame_writer.v
+set_global_assignment -name VERILOG_FILE kavin_game.v
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/vga_adapter/vga_adapter.v"
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/vga_adapter/vga_address_translator.v"
 set_global_assignment -name VERILOG_FILE "../Milestone 1/Kavin/vga_adapter/vga_controller.v"

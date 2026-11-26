@@ -1,4 +1,35 @@
-# Combined Echo Duel milestone 1
+# Echo Duel game — Milestone 2 in progress
+
+Kavin's implementation history, contribution notes and saved simulation evidence
+are recorded in [MILESTONE2_WORK_LOG.md](../Milestone%202/Kavin/MILESTONE2_WORK_LOG.md) for the later report.
+
+Kavin's current game/display changes are in `game/`; the original Milestone 1
+sources are preserved. The existing `echo_duel_m1` project/top name is retained.
+Enter now starts recording. Memory, replay completion and comparison signals
+remain constant placeholders until Saajan's modules are integrated, so the
+hardware game cannot yet complete a round.
+
+Run Kavin's section on a Mac with the installed Icarus Verilog tools:
+
+```sh
+make -C game kavin-m2
+```
+
+From inside `game/`, use `make kavin-m2`. The testbench exercises the actual
+game top and overrides its named placeholder wires with simulated teammate
+outputs. It checks phase transitions, Enter autorepeat/release, empty recordings,
+score/progress, same-clock final-note completion, scene snapshots, restart,
+reset and display boundaries. These are tests of Kavin's section, not simulations
+of melody memory/replay/comparison algorithms.
+
+Outputs are in `game/.build/`: `kavin_m2.log`, `kavin_m2.vcd`, and captured
+framebuffer PNGs named `m2_idle`, `m2_record`, `m2_match_half`, `m2_result`,
+`m2_restart` and `m2_display_limits`. The renderer uses Python's standard library.
+These images come from the simulated VGA RAM contents, not a separately drawn
+mockup. The course RAM/PLL and audio/keyboard I/O use the local simulation models;
+Quartus timing, codec initialization and real board operation still need checking.
+
+## Original Milestone 1 integration notes
 
 Open `echo_duel_m1.qpf` in Quartus, or run `compile.cmd` on the remote PC
 for a complete hardware build. Read `compile.log` and the reports in `output_files`. This connects Saajan's keyboard/note/audio
