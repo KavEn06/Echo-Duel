@@ -1,10 +1,11 @@
 # Echo Duel — Milestone 2
 
-This is the hand-written development area. The working Milestone 1 sources
-remain in their existing folders. Nothing here is connected to the board top yet.
+This folder holds each partner's Milestone 2 work as a reference. The current final Quartus
+project is `../game/EchoDuel_final.qpf`. Original Milestone 1 files are unchanged.
 
-- `Kavin/`: phase control, progress and result display work.
-- Saajan's sequence memory, replay and comparison modules will be integrated
-  once their actual interfaces are agreed; they are not implemented here.
+- [Kavin/README.md](Kavin/README.md): Kavin's flat set of core Verilog source files.
+- `Saajan/`: the received keyboard, sequence memory, replay and comparison modules.
+- `Integration/`: Saajan's received draft top; kept unchanged as a reference.
+  Use `../game/EchoDuel_final.qpf` for the actively connected Quartus project.
 
-Start with `Kavin/START_HERE.md`.
+Open the project in Quartus to work with the connected game.

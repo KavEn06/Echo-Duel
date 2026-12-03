@@ -1,97 +1,36 @@
-# Echo Duel game — Milestone 2 in progress
+# Echo Duel — connected final game
 
-Kavin's implementation history, contribution notes and saved simulation evidence
-are recorded in [MILESTONE2_WORK_LOG.md](../Milestone%202/Kavin/MILESTONE2_WORK_LOG.md) for the later report.
+Open `EchoDuel_final.qpf` in Quartus. The project is self-contained: copy this entire `game` folder, compile, then program the new `output_files/EchoDuel_final.sof`.
 
-Kavin's current game/display changes are in `game/`; the original Milestone 1
-sources are preserved. The existing `echo_duel_m1` project/top name is retained.
-Enter now starts recording. Memory, replay completion and comparison signals
-remain constant placeholders until Saajan's modules are integrated, so the
-hardware game cannot yet complete a round.
+## Controls
 
-Run Kavin's section on a Mac with the installed Icarus Verilog tools:
+- KEY[0]: reset.
+- KEY[1]: select Simon while IDLE or RESULT. HEX0 shows S.
+- KEY[2]: select normal two-player mode while IDLE or RESULT. HEX0 shows n.
+- Enter in IDLE/RESULT: start a new game.
+- Normal: Enter starts recording; P1 uses ASDF; Enter finishes recording (16 notes also finishes). READY waits for another Enter before replay. P2 then copies with HJKL.
+- Simon: Enter starts the game; one random note is added each round. READY is skipped. Correct rounds advance automatically after the existing pause; a wrong note ends the game, and completing 16 notes wins.
 
-```sh
-make -C game kavin-m2
-```
+## Screen and scoring
 
-From inside `game/`, use `make kavin-m2`. The testbench exercises the actual
-game top and overrides its named placeholder wires with simulated teammate
-outputs. It checks phase transitions, Enter autorepeat/release, empty recordings,
-score/progress, same-clock final-note completion, scene snapshots, restart,
-reset and display boundaries. These are tests of Kavin's section, not simulations
-of melody memory/replay/comparison algorithms.
+IDLE shows the ECHO DUEL menu, KEY1/KEY2 mode choices, selected mode, Enter to start and KEY0 reset instructions. Enter replaces the menu with the game display; reset returns to the menu. This uses the existing IDLE state.
 
-Outputs are in `game/.build/`: `kavin_m2.log`, `kavin_m2.vcd`, and captured
-framebuffer PNGs named `m2_idle`, `m2_record`, `m2_match_half`, `m2_result`,
-`m2_restart` and `m2_display_limits`. The renderer uses Python's standard library.
-These images come from the simulated VGA RAM contents, not a separately drawn
-mockup. The course RAM/PLL and audio/keyboard I/O use the local simulation models;
-Quartus timing, codec initialization and real board operation still need checking.
+The top rectangle shows phase and five-digit score. The bar shows attempted notes / melody length. LEN is the stored melody length, and P2 is the number attempted, including wrong notes. Simon also shows ROUND, GAME OVER or WIN. Enter appears at READY and at a finished game.
 
-## Original Milestone 1 integration notes
+Each correct note earns 100; wrong notes earn zero. Score and P2 progress reset for each new round, including each automatic Simon round. Ding/buzz still reports note correctness. Timing feedback does not change these rules.
 
-Open `echo_duel_m1.qpf` in Quartus, or run `compile.cmd` on the remote PC
-for a complete hardware build. Read `compile.log` and the reports in `output_files`. This connects Saajan's keyboard/note/audio
-modules to Kavin's existing VGA interface without renaming its ports.
-The two teammates' source modules remain in `Milestone 1/Kavin` and `Milestone 1/Saajan`.
-The top and real course keyboard/audio support modules live here.
+## How rhythm timing works
 
-Press KEY[0] to reset. ASDF and HJKL select C/D/E/F for Players 1 and 2.
-The selected note plays through audio and highlights on VGA. LEDs 0..3 show
-the note, and LED 9 shows the player. This is the playable-keyboard milestone;
-melody recording, replay and scoring are later work. The phase stays IDLE.
+`rhythm_timing.v` counts 50 MHz clocks. Every 500,000 clocks represents 10 ms; this is a counter enable, not another clock. Between P1 presses, the timer counts these units. A parallel 16-slot memory stores one 16-bit interval per note, beside Saajan's unchanged note memory. Slot zero is zero: there is no earlier note. A maximum of 65535 units (655.35 s) prevents wraparound.
 
-## Combined ModelSim simulation
+Example: if P1 plays A, waits 500 ms, then plays S, the note slots hold 0 and 1, and the timing slots hold 0 and 50. P2's first H starts their timer. If J follows 570 ms later, its interval is 57: within 15 units of 50, so ON TIME. At 680 ms it is LATE. At 300 ms it is EARLY. Boundaries are inclusive. Quantization resolution is 10 ms.
 
-On the DESL remote PC, double-click `game/ModelSim/fullsystem.cmd`.
-Or change ModelSim's directory to `game/ModelSim` and enter `do testbench.do`.
-This follows the lab layout: `testbench.do` compiles/runs and `full_wave.do`
-sets up the waveform. `game/testbench.do` also forwards to this script.
+Each interval starts at the previous valid press, so one late note does not shift all later comparisons. Reaction time before the first P2 note and note-hold duration are not graded. Other-player keys do not restart the timer. Timing is separate from pitch/order: an incorrect note can still be on time. Only the latest interval feedback is shown; this is not an aggregate rhythm score.
 
-The combined test presses and releases ASDF/HJKL over actual PS/2 wires.
-It checks decoded notes/players, LEDs, green/white pixel writes, tone samples,
-the real audio FIFO/serializer's DAC output and VGA horizontal sync. It uses
-real course PS/2, VGA, audio and codec configuration RTL plus Intel simulation
-libraries. The testbench supplies external keyboard signals, codec clocks and
-an idealized I2C acknowledgement; it does not simulate physical sound or a monitor.
-Game recording/replay/scoring are not implemented in this milestone.
+`timing_replay.v` uses P1's stored intervals for normal replay. A tone occupies up to half the interval (at most 0.5 s), then silence separates the notes. The last tone lasts 0.5 s. Intervals below 20 ms replay as 20 ms to allow an audible tone/gap; the measured interval remains unchanged for comparison. Simon uses Saajan's original 0.5 s note / 0.25 s gap replay and has no P1 timing feedback.
 
-The full run can take several minutes with the Intel peripheral models.
-ModelSim stays open after the tests. Double-click `results.cmd` to reopen the
-saved waveform later without rerunning; keep `game/vsim.wlf` on the remote PC. Results are in `full_system_transcript.log`.
-The launcher selects installed ModelSim 18.1 because newer Questa 2023 on PATH
-failed with a license error during this session.
+## Code ownership
 
-## Audio-only simulation
+Saajan: note decoder, tone generator, sequence memory, note matcher, original replay, feedback tone, LFSR and Simon controller. Kavin: Enter decoder, FSM, round_status, VGA wrapper/painter and timing capture/compare/replay. `saajan/saajan_final.v` only adds the choice between fixed Simon replay and timed normal replay; `EchoDuel_final.v` connects the parts. Original submitted code in `Final/`, and Milestone 1/2 reference folders, is preserved.
 
-Double-click `game/ModelSim/audio.cmd`, or run `do audio.do` from `game/ModelSim`.
-This independently checks C/D/E/F divider periods, amplitudes and release silence
-at 50 MHz, using `wave.do` for its waveform and `audio_transcript.log` for results.
-
-## Local checks
-
-```sh
-make             # audio + integration + real PS/2 wire protocol, then top compile
-make audio       # tone generator only
-make integration # keyboard bytes -> decoder -> tone samples + framebuffer
-make ps2         # PS/2 clock/data pulses -> real course PS/2 receiver -> notes
-```
-
-Local integrated tests substitute RAM/PLL and audio I/O with functional models.
-Quartus uses the real supplied IP and codec setup files instead. Simulation
-results do not establish hardware timing, codec initialization or audio playback.
-
-## Source attribution
-
-Saajan's original ZIP supplies the integration top, course PS/2/audio controllers,
-modules and tests. Course audio controllers in the ZIP match `Audio.zip` from:
-https://q.utoronto.ca/courses/468637/pages/audio-controller
-The previously missing `course_audio/avconf.v` and `I2C_Controller.v` are copied
-from that official download (Canvas file 45693739). The avconf lookup block
-has `always @(*)` added to prevent the original zero-delay `always` loop from
-hanging simulation; its lookup values and hardware behavior are unchanged. Kavin's course VGA
-source attribution is in `../Milestone 1/Kavin/COURSE_SOURCES.md`.
-
-For ModelSim 10.5 compatibility, the PS/2 mouse-initialization register is
-declared before its uses; behavior is unchanged.
+There are no simulation files or generated build outputs in this folder. Functional simulation checks are stored separately. Quartus synthesis, timing closure and physical-board behavior still need verification on ECF.

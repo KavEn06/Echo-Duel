@@ -8,7 +8,7 @@ if not exist "%QUARTUS%" (
   exit /b 1
 )
 echo Compiling Echo Duel. Results are saved in compile.log and output_files.
-"%QUARTUS%" --flow compile echo_duel_m1 > compile.log 2>&1
+"%QUARTUS%" --flow compile EchoDuel_final > compile.log 2>&1
 set "RESULT=%ERRORLEVEL%"
 type compile.log
 echo Quartus exit code: %RESULT%

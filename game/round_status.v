@@ -1,6 +1,7 @@
+// milestone two
 // Milestone 2: progress and score registers for the game/display.
 // Builds on the existing Milestone 1 FSM, keyboard, sound and VGA modules.
-// Connected to the game top; comparator inputs remain placeholders until integration.
+// Connected to Saajan's correct/wrong pulses through the game top.
 module round_status (
     input wire clk,
     input wire reset,

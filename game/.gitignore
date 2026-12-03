@@ -1,11 +1,7 @@
-.build/
-work/
-transcript
-*.wlf
 db/
 incremental_db/
 output_files/
 *.qws
+*.qdf
+*.srf
 compile.log
-modelsim.ini
-*_transcript.log

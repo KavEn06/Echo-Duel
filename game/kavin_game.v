@@ -1,4 +1,5 @@
 `timescale 1ns/1ps
+// milestone two
 // Active game controller/display wrapper, extended from Milestone 1.
 // Connect these synchronous inputs to Saajan's modules in the board wrapper.
 module kavin_game (
@@ -6,6 +7,9 @@ module kavin_game (
     input wire CLOCK_50,
     input wire reset,
     input wire start,
+    input wire simon_mode,
+    input wire game_over, win,
+    input wire [1:0] timing_status,
     input wire finish_record,
     input wire sequence_nonempty,
     input wire replay_done,
@@ -39,7 +43,7 @@ module kavin_game (
     wire write;
     // Create the phase controller; its state also feeds the painter below.
     game_fsm controller (
-        .clk(CLOCK_50), .reset(reset), .start(start),
+        .clk(CLOCK_50), .reset(reset), .start(start), .simon_mode(simon_mode),
         .finish_record(finish_record), .sequence_nonempty(sequence_nonempty),
         .replay_done(replay_done), .match_done(match_done), .state(game_state),
         .record_enable(record_enable), .replay_enable(replay_enable),
@@ -50,6 +54,7 @@ module kavin_game (
         .clk(CLOCK_50), .reset(reset), .state(game_state),
         .note_id(note_id), .active_player(active_player), .note_active(note_active),
         .progress(progress), .score(score),
+        .simon_mode(simon_mode), .game_over(game_over), .win(win), .timing_status(timing_status),
         .sequence_length(sequence_length),
         .x(x), .y(y), .color(color), .write(write)
     );
