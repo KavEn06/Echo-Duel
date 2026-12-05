@@ -99,85 +99,9 @@ the game; surviving all 16 notes wins.
 ### 1. System block diagram
 
 Everything runs from the single 50 MHz board clock. Edge labels are the actual signal names in
-[`game/EchoDuel_final.v`](game/EchoDuel_final.v). Dark nodes are board I/O and grey nodes are
-course-provided IP; everything else was written for this project.
+[`game/EchoDuel_final.v`](game/EchoDuel_final.v), and blocks are colour-coded by author.
 
-```mermaid
-flowchart TB
-    KB([PS/2 keyboard]):::io
-    BTN(["KEY[2:0] buttons"]):::io
-
-    subgraph DECODE[Input decoding]
-        direction LR
-        PS2[PS2_Controller]:::ip
-        NDEC[note_decoder]
-        CMD[keyboard_commands]
-    end
-
-    subgraph CTRL[Control]
-        direction LR
-        FSM[game_fsm]
-        SIMON["simon_ctrl + lfsr"]
-    end
-
-    subgraph DATA[Melody datapath]
-        direction LR
-        MEM[("seq_memory<br>16 x 2-bit notes")]
-        GAPS[("rhythm_timing<br>16 x 16-bit gaps")]
-        RPL["replay / timing_replay"]
-        MATCH[note_matcher]
-        STAT[round_status]
-    end
-
-    subgraph SOUND[Audio path]
-        direction LR
-        TONE[tone_gen]
-        FB[feedback_tone]
-        CODEC["Audio_Controller"]:::ip
-    end
-
-    subgraph VIDEO[Video path]
-        direction LR
-        FW[frame_writer]
-        VGAA["vga_adapter<br>160x120 framebuffer"]:::ip
-    end
-
-    SPK([Line-out]):::io
-    MON([VGA monitor]):::io
-
-    KB --> PS2
-    PS2 -- ps2_byte --> NDEC
-    PS2 -- ps2_byte --> CMD
-    BTN -- "mode select" --> SIMON
-    CMD -- enter_press --> FSM
-    SIMON -- "simon_finish / simon_next" --> FSM
-    SIMON -- "random note" --> MEM
-
-    FSM == "record / replay / match enables" ==> DATA
-    NDEC -- "note_id, note_press, player" --> DATA
-    MEM -- mem_note --> RPL
-    GAPS -- replay_gap --> RPL
-    MEM -- mem_note --> MATCH
-    MATCH -- "correct / wrong" --> STAT
-    DATA -- "replay_done, match_done" --> FSM
-
-    NDEC -- "live note" --> TONE
-    RPL -- "play_note" --> TONE
-    MATCH -- "correct / wrong" --> FB
-    TONE --> CODEC
-    FB --> CODEC
-    CODEC --> SPK
-
-    FSM -- game_state --> FW
-    STAT -- "score, progress" --> FW
-    GAPS -- timing_status --> FW
-    SIMON -- "game_over, win" --> FW
-    FW -- "x, y, color, write" --> VGAA
-    VGAA --> MON
-
-    classDef io fill:#1f2937,stroke:#111827,color:#ffffff
-    classDef ip fill:#e5e7eb,stroke:#6b7280,color:#111827
-```
+<p align="center"><img src="docs/diagrams/architecture.png" alt="System architecture block diagram" width="100%"></p>
 
 ### 2. Game state machine
 
@@ -185,22 +109,7 @@ One FSM ([`game_fsm.v`](game/game_fsm.v)) sequences the game. Each state asserts
 (`record_enable`, `replay_enable` or `match_enable`), so the datapath blocks never overlap and can be
 tested in isolation.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> IDLE: reset
-    IDLE --> RECORD: Enter
-    RECORD --> READY: Enter or 16 notes (Duel)
-    RECORD --> REPLAY: note written (Simon)
-    READY --> REPLAY: Enter
-    REPLAY --> MATCH: replay_done
-    MATCH --> RESULT: match_done, or wrong note in Simon
-    RESULT --> RECORD: Enter (Duel) / auto after 3 s (Simon)
-
-    note right of RECORD
-        Empty recordings cannot advance
-    end note
-```
+<p align="center"><img src="docs/diagrams/state-machine.png" alt="Game state machine" width="100%"></p>
 
 | State | Banner | Active block | What happens |
 |---|---|---|---|
@@ -213,126 +122,37 @@ stateDiagram-v2
 
 ### 3. A Duel round, end to end
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor P1 as Player 1
-    actor P2 as Player 2
-    participant F as Game FSM
-    participant M as Note + rhythm memory
-    participant A as Audio
-    participant V as VGA
-
-    P1->>F: Enter
-    F->>V: RECORD (red banner)
-    loop up to 16 notes
-        P1->>M: A/S/D/F key press
-        M->>M: store note and gap since last press
-        M->>A: live tone
-    end
-    P1->>F: Enter
-    F->>V: READY (cyan banner)
-    P2->>F: Enter
-    F->>V: REPLAY (yellow banner)
-    M->>A: melody with recorded rhythm
-    F->>V: MATCH (green banner)
-    loop each stored note
-        P2->>M: H/J/K/L key press
-        M->>A: ding if correct, buzz if wrong
-        M->>V: score +100, progress, ON TIME / EARLY / LATE
-    end
-    F->>V: RESULT (purple banner, final score)
-```
+<p align="center"><img src="docs/diagrams/round-walkthrough.png" alt="One Duel round, phase by phase" width="100%"></p>
 
 ### 4. Rhythm capture and grading
 
 [`rhythm_timing.v`](game/rhythm_timing.v) measures the gap before each note in 10 ms units and grades
 Player 2 against Player 1 one interval at a time.
 
-```mermaid
-flowchart TD
-    CLK[50 MHz clock] --> DIV["Count 500,000 cycles<br>10 ms clock-enable"]
-    DIV --> EL["elapsed counter<br>16-bit, saturates at 65,535"]
-    PRESS{Valid key press?}
-    EL --> PRESS
-    PRESS -- "RECORD, Player 1" --> STORE["gaps[i] = elapsed<br>slot 0 = 0"]
-    PRESS -- "MATCH, Player 2" --> CMP{"Compare elapsed<br>with gaps[i]"}
-    STORE --> RST[Reset elapsed]
-    CMP -- "more than 150 ms short" --> EARLY[EARLY]
-    CMP -- "within ±150 ms" --> ONT[ON TIME]
-    CMP -- "more than 150 ms long" --> LATE[LATE]
-    EARLY --> RST
-    ONT --> RST
-    LATE --> RST
-    STORE -. "replay_gap" .-> RPL["timing_replay<br>tone for half the gap, max 0.5 s<br>then silence"]
-```
+<p align="center"><img src="docs/diagrams/rhythm-timing.png" alt="Rhythm capture and grading timeline" width="100%"></p>
 
-Worked example: Player 1 plays `A`, waits 500 ms, plays `S`. The memories hold notes `0, 1` and gaps
-`0, 50`. If Player 2's second note arrives after 570 ms it is `ON TIME`; after 680 ms it is `LATE`;
-after 300 ms it is `EARLY`.
+In the example above, Player 2's second note lands inside its window, the third comes 180 ms too soon
+and the fourth 200 ms too late. The first note of each player has no interval and is not graded.
 
 ### 5. Simon mode
 
 [`simon_ctrl.v`](game/saajan/simon_ctrl.v) acts as an automated Player 1, issuing the same pulses a
 human would, so the FSM and datapath are reused unchanged.
 
-```mermaid
-flowchart TD
-    S([Enter in Simon mode]) --> W["RECORD: append 1 random note<br>from 16-bit LFSR"]
-    W --> R["REPLAY: whole melody<br>0.5 s notes, 0.25 s gaps"]
-    R --> M[MATCH: player repeats the melody]
-    M --> Q{Wrong note?}
-    Q -- yes --> GO([GAME OVER])
-    Q -- no --> L{16 notes reached?}
-    L -- yes --> WIN([WIN])
-    L -- no --> P[3 s pause] --> W
-```
+<p align="center"><img src="docs/diagrams/simon-mode.png" alt="Simon mode loop" width="100%"></p>
 
 ### 6. VGA render pipeline
 
-```mermaid
-flowchart LR
-    SCENE["Scene inputs<br>state, note, score,<br>progress, timing"] --> SNAP["Snapshot registers<br>latched once per frame"]
-    SNAP --> BCD["Score to 5 decimal digits<br>progress to bar width"]
-    CNT["x, y pixel counter<br>160 x 120, one per clock"] --> PIX
-    SNAP --> PIX
-    BCD --> PIX["Pixel colour logic<br>banner, bar, keys,<br>3x5 font text"]
-    PIX -- "9-bit RRR_GGG_BBB" --> FBUF[("Framebuffer RAM<br>19,200 pixels")]
-    FBUF --> SCAN["VGA timing generator<br>640x480, 4x upscale"]
-    SCAN --> MON[Monitor]
-```
+<p align="center"><img src="docs/diagrams/vga-renderer.png" alt="VGA renderer: annotated frame and pipeline" width="100%"></p>
 
 A full redraw takes 19,201 clocks, about 0.38 ms, so the screen is repainted roughly 2,600 times per
 second and input changes appear on the next monitor refresh.
 
 ### 7. Module hierarchy
 
-```mermaid
-flowchart TD
-    TOP[EchoDuel_final]
-    TOP --> PS2["PS2_Controller *"]
-    TOP --> KC[keyboard_commands]
-    TOP --> ND[note_decoder]
-    TOP --> LF[lfsr]
-    TOP --> SC[simon_ctrl]
-    TOP --> SF[saajan_final]
-    SF --> SM[seq_memory]
-    SF --> RP[replay]
-    SF --> TR[timing_replay]
-    SF --> NM[note_matcher]
-    TOP --> TG[tone_gen]
-    TOP --> FT[feedback_tone]
-    TOP --> AC["Audio_Controller *"]
-    TOP --> AV["avconf *"]
-    TOP --> RS[round_status]
-    TOP --> RT[rhythm_timing]
-    TOP --> KG[kavin_game]
-    KG --> GF[game_fsm]
-    KG --> FW[frame_writer]
-    KG --> VA["vga_adapter *"]
-```
+<p align="center"><img src="docs/diagrams/module-hierarchy.png" alt="Module hierarchy" width="100%"></p>
 
-<sub>* course-provided IP, used unmodified.</sub>
+<sub>Dashed blocks are course-provided IP, used unmodified. Editable SVG sources for all diagrams are in [`docs/diagrams/`](docs/diagrams/).</sub>
 
 ## Engineering highlights
 
