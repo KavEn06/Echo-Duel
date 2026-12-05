@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" role="img">
+<rect width="1160" height="500" rx="16" fill="#0b1020"/>
+<defs><marker id="aa78bfa" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#a78bfa"/></marker></defs>
+<defs><marker id="aaab6e0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#aab6e0"/></marker></defs>
+<text x="32" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#e6ebff" text-anchor="start">Game state machine</text>
+<text x="32" y="68" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#93a0c9" text-anchor="start">game_fsm.v · each state asserts at most one datapath enable</text>
+<rect x="110" y="125" width="200" height="92" rx="14" fill="#141d3a" stroke="#496ddb" stroke-width="2.2"/>
+<rect x="110" y="125" width="200" height="30" rx="14" fill="#496ddb"/><rect x="110" y="141" width="200" height="14" fill="#496ddb"/>
+<text x="210.0" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">IDLE</text>
+<text x="210.0" y="191" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">menu · mode select</text>
+<rect x="485" y="125" width="200" height="92" rx="14" fill="#141d3a" stroke="#db4949" stroke-width="2.2"/>
+<rect x="485" y="125" width="200" height="30" rx="14" fill="#db4949"/><rect x="485" y="141" width="200" height="14" fill="#db4949"/>
+<text x="585.0" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">RECORD</text>
+<text x="585.0" y="191" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">record_enable = 1</text>
+<rect x="860" y="125" width="200" height="92" rx="14" fill="#141d3a" stroke="#49dbdb" stroke-width="2.2"/>
+<rect x="860" y="125" width="200" height="30" rx="14" fill="#49dbdb"/><rect x="860" y="141" width="200" height="14" fill="#49dbdb"/>
+<text x="960.0" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">READY</text>
+<text x="960.0" y="191" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">wait for both players</text>
+<rect x="860" y="345" width="200" height="92" rx="14" fill="#141d3a" stroke="#ffb649" stroke-width="2.2"/>
+<rect x="860" y="345" width="200" height="30" rx="14" fill="#ffb649"/><rect x="860" y="361" width="200" height="14" fill="#ffb649"/>
+<text x="960.0" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">REPLAY</text>
+<text x="960.0" y="411" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">replay_enable = 1</text>
+<rect x="485" y="345" width="200" height="92" rx="14" fill="#141d3a" stroke="#24db6d" stroke-width="2.2"/>
+<rect x="485" y="345" width="200" height="30" rx="14" fill="#24db6d"/><rect x="485" y="361" width="200" height="14" fill="#24db6d"/>
+<text x="585.0" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">MATCH</text>
+<text x="585.0" y="411" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">match_enable = 1</text>
+<rect x="110" y="345" width="200" height="92" rx="14" fill="#141d3a" stroke="#926ddb" stroke-width="2.2"/>
+<rect x="110" y="345" width="200" height="30" rx="14" fill="#926ddb"/><rect x="110" y="361" width="200" height="14" fill="#926ddb"/>
+<text x="210.0" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="800" fill="#0b1020" text-anchor="middle" letter-spacing="1.5">RESULT</text>
+<text x="210.0" y="411" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" fill="#e6ebff" text-anchor="middle">score shown</text>
+<path d="M40,171 L110,171" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<circle cx="40" cy="171" r="4" fill="#aab6e0"/>
+<text x="34" y="150" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#93a0c9" text-anchor="start">KEY[0] reset</text>
+<path d="M310,171 L485,171" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="376.2" y="150.0" width="41.6" height="17.0" rx="3" fill="#0b1020"/>
+<text x="397" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">Enter</text>
+<path d="M685,171 L860,171" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="710.9" y="150.0" width="122.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="772" y="162" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">Enter or 16 notes</text>
+<rect x="739.0" y="180.5" width="66.0" height="16.5" rx="3" fill="#0b1020"/>
+<text x="772" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#93a0c9" text-anchor="middle">Duel mode</text>
+<path d="M960,217 L960,345" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="970.0" y="273.0" width="41.6" height="17.0" rx="3" fill="#0b1020"/>
+<text x="974" y="285" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">Enter</text>
+<path d="M860,391 L685,391" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="727.7" y="370.0" width="88.5" height="17.0" rx="3" fill="#0b1020"/>
+<text x="772" y="382" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">replay_done</text>
+<path d="M485,391 L310,391" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="356.4" y="370.0" width="81.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="397" y="382" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">match_done</text>
+<rect x="322.2" y="400.5" width="149.7" height="16.5" rx="3" fill="#0b1020"/>
+<text x="397" y="412" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="500" fill="#93a0c9" text-anchor="middle">or wrong note in Simon</text>
+<path d="M210,345 L210.0,290.0 Q210,281 219.0,281.0 L526.0,281.0 Q535,281 535.0,272.0 L535,217" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="220.0" y="260.0" width="256.6" height="17.0" rx="3" fill="#0b1020"/>
+<text x="224" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">Enter (Duel) · auto after 3 s (Simon)</text>
+<path d="M635,217 L635.0,272.0 Q635,281 644.0,281.0 L901.0,281.0 Q910,281 910.0,290.0 L910,345" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#aa78bfa)"/>
+<rect x="646.0" y="260.0" width="216.3" height="17.0" rx="3" fill="#0b1020"/>
+<text x="650" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="500" fill="#c4b5fd" text-anchor="start">Simon: note written, skip READY</text>
+<text x="32" y="476" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#93a0c9" text-anchor="start">An empty recording cannot leave RECORD. Unused state encodings fall back to IDLE.</text>
+</svg>

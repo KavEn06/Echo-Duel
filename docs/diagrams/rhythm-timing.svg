@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 640" width="1160" height="640" role="img">
+<rect width="1160" height="640" rx="16" fill="#0b1020"/>
+<defs><marker id="aaab6e0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#aab6e0"/></marker></defs>
+<text x="32" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#e6ebff" text-anchor="start">Rhythm capture and grading</text>
+<text x="32" y="68" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#93a0c9" text-anchor="start">rhythm_timing.v · gaps are measured between key presses in 10 ms units and graded with a ±150 ms window</text>
+<rect x="40" y="100" width="196" height="58" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="138.0" y="126.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">50 MHz clock</text>
+<text x="138.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">CLOCK_50</text>
+<path d="M236,129 L261,129" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="261" y="100" width="196" height="58" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="359.0" y="126.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">÷ 500,000</text>
+<text x="359.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">cycle counter</text>
+<path d="M457,129 L482,129" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="482" y="100" width="196" height="58" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="580.0" y="126.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">10 ms tick</text>
+<text x="580.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">clock enable, same domain</text>
+<path d="M678,129 L703,129" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="703" y="100" width="196" height="58" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="801.0" y="126.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">elapsed</text>
+<text x="801.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">16-bit, saturates at 65,535</text>
+<path d="M899,129 L924,129" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="924" y="100" width="196" height="58" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="1022.0" y="126.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">gaps[0..15]</text>
+<text x="1022.0" y="144.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">one interval per note</text>
+<rect x="40" y="190" width="1080" height="170" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="54" y="211" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">RECORD</text>
+<text x="60" y="278" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6ebff" text-anchor="start">Player 1</text>
+<text x="60" y="296" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#93a0c9" text-anchor="start">records</text>
+<line x1="170" y1="275" x2="1092.0" y2="275" stroke="#3a4a80" stroke-width="2"/>
+<circle cx="190.0" cy="275" r="15" fill="#db4949"/>
+<text x="190.0" y="280" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">A</text>
+<text x="190.0" y="317" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="400" fill="#c9d3f5" text-anchor="middle">gaps[0] = 0</text>
+<circle cx="465.0" cy="275" r="15" fill="#db4949"/>
+<text x="465.0" y="280" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">S</text>
+<path d="M209.0,245 L446.0,245 M209.0,239 L209.0,251 M446.0,239 L446.0,251" stroke="#93a0c9" stroke-width="1.4"/>
+<text x="327.5" y="237" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#e6ebff" text-anchor="middle">500 ms</text>
+<text x="465.0" y="317" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="400" fill="#c9d3f5" text-anchor="middle">gaps[1] = 50</text>
+<circle cx="630.0" cy="275" r="15" fill="#db4949"/>
+<text x="630.0" y="280" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">D</text>
+<path d="M484.0,245 L611.0,245 M484.0,239 L484.0,251 M611.0,239 L611.0,251" stroke="#93a0c9" stroke-width="1.4"/>
+<text x="547.5" y="237" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#e6ebff" text-anchor="middle">300 ms</text>
+<text x="630.0" y="317" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="400" fill="#c9d3f5" text-anchor="middle">gaps[2] = 30</text>
+<circle cx="1015.0000000000001" cy="275" r="15" fill="#db4949"/>
+<text x="1015.0000000000001" y="280" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">F</text>
+<path d="M649.0,245 L996.0000000000001,245 M649.0,239 L649.0,251 M996.0000000000001,239 L996.0000000000001,251" stroke="#93a0c9" stroke-width="1.4"/>
+<text x="822.5" y="237" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#e6ebff" text-anchor="middle">700 ms</text>
+<text x="1015.0000000000001" y="317" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="400" fill="#c9d3f5" text-anchor="middle">gaps[3] = 70</text>
+<rect x="40" y="380" width="1080" height="200" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="54" y="401" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">MATCH</text>
+<text x="60" y="478" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#e6ebff" text-anchor="start">Player 2</text>
+<text x="60" y="496" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12" font-weight="400" fill="#93a0c9" text-anchor="start">echoes</text>
+<line x1="170" y1="475" x2="1092.0" y2="475" stroke="#3a4a80" stroke-width="2"/>
+<rect x="382.5" y="441" width="165.0" height="68" rx="6" fill="#24db6d" fill-opacity="0.16" stroke="#24db6d" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="465.0" y1="441" x2="465.0" y2="509" stroke="#24db6d" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="465.0" y="433" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#7ee6a8" text-anchor="middle">expected 500 ms ±150</text>
+<rect x="586.0" y="441" width="165.0" height="68" rx="6" fill="#24db6d" fill-opacity="0.16" stroke="#24db6d" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="668.5" y1="441" x2="668.5" y2="509" stroke="#24db6d" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="668.5" y="433" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#7ee6a8" text-anchor="middle">expected 300 ms ±150</text>
+<rect x="872.0" y="441" width="165.0" height="68" rx="6" fill="#24db6d" fill-opacity="0.16" stroke="#24db6d" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="954.5000000000001" y1="441" x2="954.5000000000001" y2="509" stroke="#24db6d" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="954.5" y="433" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#7ee6a8" text-anchor="middle">expected 700 ms ±150</text>
+<circle cx="190.0" cy="475" r="15" fill="#5b8cff"/>
+<text x="190.0" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">H</text>
+<text x="190.0" y="533" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#93a0c9" text-anchor="middle">first note</text>
+<text x="190.0" y="551" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">not graded</text>
+<circle cx="503.5" cy="475" r="15" fill="#24db6d"/>
+<text x="503.5" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#0b1020" text-anchor="middle">J</text>
+<text x="503.5" y="533" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#24db6d" text-anchor="middle">ON TIME</text>
+<text x="503.5" y="551" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">570 ms</text>
+<circle cx="569.5" cy="475" r="15" fill="#ffb649"/>
+<text x="569.5" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#0b1020" text-anchor="middle">K</text>
+<text x="569.5" y="533" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#ffb649" text-anchor="middle">EARLY</text>
+<text x="569.5" y="551" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">120 ms</text>
+<circle cx="1064.5" cy="475" r="15" fill="#db4949"/>
+<text x="1064.5" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="800" fill="#0b1020" text-anchor="middle">L</text>
+<text x="1064.5" y="533" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="800" fill="#db4949" text-anchor="middle">LATE</text>
+<text x="1064.5" y="551" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">900 ms</text>
+<text x="40" y="612" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#93a0c9" text-anchor="start">Each window starts at Player 2's previous press, so one slip does not push later notes out of their windows. Timing is graded independently of pitch.</text>
+</svg>
