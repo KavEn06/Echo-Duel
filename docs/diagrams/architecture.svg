@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1225" width="1160" height="1225" role="img">
+<rect width="1160" height="1225" rx="16" fill="#0b1020"/>
+<defs><marker id="a5b8cff" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#5b8cff"/></marker></defs>
+<defs><marker id="aaab6e0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.5,5 L0,9.2 z" fill="#aab6e0"/></marker></defs>
+<text x="32" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#e6ebff" text-anchor="start">Echo Duel system architecture</text>
+<text x="32" y="68" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="400" fill="#93a0c9" text-anchor="start">Single 50 MHz clock domain · labels are signal names from EchoDuel_final.v · KEY[0] resets every block</text>
+<text x="1065.2" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#93a0c9" text-anchor="start">Course IP</text>
+<rect x="1043.2" y="37" width="16" height="14" rx="4" fill="#1a2030" stroke="#7c88a8" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="938.8000000000001" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#93a0c9" text-anchor="start">Saajan Mahal</text>
+<rect x="916.8000000000001" y="37" width="16" height="14" rx="4" fill="#221a4d" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="819.6" y="48" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" fill="#93a0c9" text-anchor="start">Kavin Nimal</text>
+<rect x="797.6" y="37" width="16" height="14" rx="4" fill="#14234f" stroke="#5b8cff" stroke-width="1.5"/>
+<rect x="40" y="180" width="520" height="230" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="54" y="201" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">INPUT DECODING</text>
+<rect x="600" y="180" width="470" height="230" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="614" y="201" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">CONTROL</text>
+<rect x="40" y="500" width="1030" height="300" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="54" y="521" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">MELODY DATAPATH</text>
+<rect x="40" y="885" width="690" height="240" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="54" y="906" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="start" letter-spacing="1.5">AUDIO PATH</text>
+<rect x="750" y="885" width="320" height="240" rx="14" fill="#111a33" stroke="#26335c" stroke-width="1.5"/>
+<text x="1056" y="1113" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="700" fill="#93a0c9" text-anchor="end" letter-spacing="1.5">VIDEO PATH</text>
+<rect x="215" y="100" width="170" height="46" rx="23.0" fill="#e6ebff"/>
+<text x="300.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0b1020" text-anchor="middle">PS/2 keyboard</text>
+<rect x="615" y="100" width="170" height="46" rx="23.0" fill="#e6ebff"/>
+<text x="700.0" y="128.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0b1020" text-anchor="middle">KEY[2:1] buttons</text>
+<rect x="320" y="1150" width="170" height="46" rx="23.0" fill="#e6ebff"/>
+<text x="405.0" y="1178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0b1020" text-anchor="middle">Line-out</text>
+<rect x="785" y="1150" width="170" height="46" rx="23.0" fill="#e6ebff"/>
+<text x="870.0" y="1178.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#0b1020" text-anchor="middle">VGA monitor</text>
+<rect x="205" y="215" width="190" height="56" rx="9" fill="#1a2030" stroke="#7c88a8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="300.0" y="240.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">PS2_Controller</text>
+<text x="300.0" y="258.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">serial bits to scan codes</text>
+<rect x="70" y="330" width="200" height="56" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="170.0" y="355.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">note_decoder</text>
+<text x="170.0" y="373.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">scan code to note + player</text>
+<rect x="320" y="330" width="210" height="56" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="425.0" y="355.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">keyboard_commands</text>
+<text x="425.0" y="373.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">Enter to one-clock pulse</text>
+<rect x="620" y="215" width="190" height="56" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="715.0" y="240.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">simon_ctrl</text>
+<text x="715.0" y="258.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">automated Player 1</text>
+<rect x="620" y="330" width="190" height="56" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="715.0" y="355.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">lfsr</text>
+<text x="715.0" y="373.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">16-bit random notes</text>
+<rect x="860" y="330" width="190" height="56" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="955.0" y="355.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">game_fsm</text>
+<text x="955.0" y="373.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">6-state phase controller</text>
+<rect x="80" y="545" width="200" height="60" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="180.0" y="572.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">seq_memory</text>
+<text x="180.0" y="590.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">16 x 2-bit notes</text>
+<rect x="400" y="545" width="190" height="60" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="495.0" y="572.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">note_matcher</text>
+<text x="495.0" y="590.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">Player 2 vs memory</text>
+<rect x="720" y="545" width="190" height="60" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="815.0" y="572.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">round_status</text>
+<text x="815.0" y="590.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">score + progress</text>
+<rect x="80" y="685" width="200" height="60" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="180.0" y="712.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">timing_replay</text>
+<text x="180.0" y="730.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">recorded rhythm (Simon: replay)</text>
+<rect x="400" y="685" width="190" height="60" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="495.0" y="712.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">rhythm_timing</text>
+<text x="495.0" y="730.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">16 x 16-bit gaps, 10 ms units</text>
+<rect x="90" y="925" width="180" height="56" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="180.0" y="950.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">tone_gen</text>
+<text x="180.0" y="968.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">square waves C D E F</text>
+<rect x="545" y="925" width="170" height="56" rx="9" fill="#221a4d" stroke="#a78bfa" stroke-width="1.8"/>
+<text x="630.0" y="950.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">feedback_tone</text>
+<text x="630.0" y="968.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">ding 523 Hz, buzz 110 Hz</text>
+<rect x="295" y="1045" width="220" height="56" rx="9" fill="#1a2030" stroke="#7c88a8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="405.0" y="1070.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">Audio_Controller</text>
+<text x="405.0" y="1088.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">audio codec interface</text>
+<rect x="770" y="925" width="200" height="84" rx="9" fill="#14234f" stroke="#5b8cff" stroke-width="1.8"/>
+<text x="870.0" y="964.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">frame_writer</text>
+<text x="870.0" y="982.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">one pixel per clock</text>
+<rect x="770" y="1045" width="200" height="56" rx="9" fill="#1a2030" stroke="#7c88a8" stroke-width="1.8" stroke-dasharray="5 4"/>
+<text x="870.0" y="1070.0" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="14.5" font-weight="600" fill="#e6ebff" text-anchor="middle">vga_adapter</text>
+<text x="870.0" y="1088.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" fill="#93a0c9" text-anchor="middle">160 x 120 framebuffer</text>
+<path d="M300,146 L300,215" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<path d="M300,271 L300.0,291.0 Q300,300 291.0,300.0 L179.0,300.0 Q170,300 170.0,309.0 L170,330" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<path d="M300,300 L416.0,300.0 Q425,300 425.0,309.0 L425,330" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="308.0" y="280.0" width="66.6" height="17.0" rx="3" fill="#111a33"/>
+<text x="312" y="292" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">ps2_byte</text>
+<path d="M700,146 L700,215" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="708.0" y="158.0" width="88.5" height="17.0" rx="3" fill="#0b1020"/>
+<text x="712" y="170" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">mode select</text>
+<path d="M530,358 L566.0,358.0 Q575,358 575.0,349.0 L575.0,309.0 Q575,300 584.0,300.0 L946.0,300.0 Q955,300 955.0,309.0 L955,330" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="832.0" y="281.0" width="88.5" height="17.0" rx="3" fill="#111a33"/>
+<text x="836" y="293" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">enter_press</text>
+<path d="M810,243 L981.0,243.0 Q990,243 990.0,252.0 L990,330" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="820.0" y="224.0" width="103.2" height="17.0" rx="3" fill="#111a33"/>
+<text x="824" y="236" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">finish · next</text>
+<path d="M715,386 L715.0,461.0 Q715,470 706.0,470.0 L239.0,470.0 Q230,470 230.0,479.0 L230,545" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="516.0" y="451.0" width="73.9" height="17.0" rx="3" fill="#0b1020"/>
+<text x="520" y="463" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">rand_note</text>
+<path d="M170,386 L170,500" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="179.0" y="418.0" width="125.1" height="17.0" rx="3" fill="#0b1020"/>
+<text x="183" y="430" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">note_id · player</text>
+<rect x="179.0" y="435.0" width="81.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="183" y="447" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">note_press</text>
+<path d="M900,386 L900,500" fill="none" stroke="#5b8cff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#a5b8cff)"/>
+<rect x="788.8" y="416.0" width="103.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="888" y="428" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="end">record_enable</text>
+<rect x="788.8" y="432.0" width="103.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="888" y="444" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="end">replay_enable</text>
+<rect x="796.2" y="448.0" width="95.8" height="17.0" rx="3" fill="#0b1020"/>
+<text x="888" y="460" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="end">match_enable</text>
+<path d="M960,500 L960,386" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="968.0" y="424.0" width="88.5" height="17.0" rx="3" fill="#0b1020"/>
+<text x="972" y="436" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">replay_done</text>
+<rect x="968.0" y="440.0" width="81.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="972" y="452" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">match_done</text>
+<path d="M1050,358 L1095.0,358.0 Q1104,358 1104.0,367.0 L1104.0,941.0 Q1104,950 1095.0,950.0 L970,950" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="980.0" y="931.0" width="81.2" height="17.0" rx="3" fill="#111a33"/>
+<text x="984" y="943" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">game_state</text>
+<path d="M780,215 L780.0,205.0 Q780,196 789.0,196.0 L1119.0,196.0 Q1128,196 1128.0,205.0 L1128.0,976.0 Q1128,985 1119.0,985.0 L970,985" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="980.0" y="966.0" width="117.8" height="17.0" rx="3" fill="#111a33"/>
+<text x="984" y="978" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">game_over · win</text>
+<path d="M280,575 L400,575" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="306.7" y="555.0" width="66.6" height="17.0" rx="3" fill="#111a33"/>
+<text x="340" y="567" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">mem_note</text>
+<path d="M180,605 L180,685" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="188.0" y="638.0" width="66.6" height="17.0" rx="3" fill="#111a33"/>
+<text x="192" y="650" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">mem_note</text>
+<path d="M400,715 L280,715" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="299.4" y="695.0" width="81.2" height="17.0" rx="3" fill="#111a33"/>
+<text x="340" y="707" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">replay_gap</text>
+<path d="M590,575 L720,575" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="601.1" y="555.0" width="117.8" height="17.0" rx="3" fill="#111a33"/>
+<text x="660" y="567" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="middle">correct · wrong</text>
+<path d="M630,575 L630,925" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<circle cx="630" cy="575" r="4" fill="#aab6e0"/>
+<path d="M840,605 L840,925" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="848.0" y="838.0" width="125.1" height="17.0" rx="3" fill="#0b1020"/>
+<text x="852" y="850" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">score · progress</text>
+<path d="M495,745 L495,764 Q495,772 503,772 L621,772 A9,9 0 0 1 639,772 L782,772 Q790,772 790,780 L790,925" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="678.8" y="838.0" width="103.2" height="17.0" rx="3" fill="#0b1020"/>
+<text x="778" y="850" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="end">timing_status</text>
+<path d="M180,745 L180,925" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="188.0" y="838.0" width="147.1" height="17.0" rx="3" fill="#0b1020"/>
+<text x="192" y="850" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">play_note · play_on</text>
+<path d="M70,358 L31.0,358.0 Q22,358 22.0,367.0 L22.0,944.0 Q22,953 31.0,953.0 L90,953" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="30.0" y="838.0" width="73.9" height="17.0" rx="3" fill="#0b1020"/>
+<text x="34" y="850" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">live note</text>
+<path d="M180,981 L180.0,1003.0 Q180,1012 189.0,1012.0 L351.0,1012.0 Q360,1012 360.0,1021.0 L360,1045" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<path d="M630,981 L630.0,1003.0 Q630,1012 621.0,1012.0 L459.0,1012.0 Q450,1012 450.0,1021.0 L450,1045" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<path d="M405,1101 L405,1150" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<path d="M870,1009 L870,1045" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+<rect x="878.0" y="1020.0" width="161.7" height="17.0" rx="3" fill="#111a33"/>
+<text x="882" y="1032" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="12" font-weight="500" fill="#c9d3f5" text-anchor="start">x · y · color · write</text>
+<path d="M870,1101 L870,1150" fill="none" stroke="#aab6e0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#aaab6e0)"/>
+</svg>
